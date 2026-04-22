@@ -13,10 +13,10 @@ body {
 
 /* Pinterest Layout */
 .grid {
-  column-count: 4; 
+  display: block; /* ប្តូរពី flex ឬ grid មក block វិញ */
+  column-count: 3; /* បែងចែកជា ៣ ជួរ */
   column-gap: 15px;
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: 15px;
 }
 
 /* ប្តូរចំនួនជួរឈរលើទូរស័ព្ទ */
@@ -25,25 +25,35 @@ body {
 }
 
 .img-item {
-  break-inside: avoid; 
+  display: inline-block; /* សំខាន់ណាស់ ដើម្បីកុំឱ្យរូបភាពដាច់ពាក់កណ្តាលជួរ */
+  width: 100%;
   margin-bottom: 15px;
   background: #222;
   border-radius: 12px;
   overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.img-item:hover {
-  transform: scale(1.03);
+  break-inside: avoid; /* ការពារកុំឱ្យ Item មួយ ចែកជា ២ ជួរ */
 }
 
 .img-item img, 
 .img-item video {
   width: 100%;
   display: block;
-  border-radius: 12px;
+  height: auto;
+  /* បន្ថែមបន្ទាត់ខាងក្រោមដើម្បីរក្សាលំនឹង */
+  min-height: 100px; 
+  background-color: #333;
 }
+
+.img-item:hover {
+  transform: scale(1.03);
+}
+
+/* .img-item img, 
+.img-item video {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+} */
 
 /* Modal Styling */
 .modal {
